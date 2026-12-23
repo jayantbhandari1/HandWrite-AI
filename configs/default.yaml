@@ -1,0 +1,37 @@
+# HandWrite AI — Default Configuration
+
+project:
+  name: "HandWrite AI"
+  language: "en"
+
+paths:
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  samples_dir: "data/samples"
+  outputs_dir: "outputs"
+
+preprocessing:
+  enabled: true
+  auto_crop_page: true # Safely skips already-cropped single-line scans
+  page_crop_inset_ratio: 0.025
+  remove_border_slivers: true # Cleans thin dark desk/paper remnants along page edges
+  remove_ruled_lines: true # Removes >=3 repeated full-width notebook lines; keeps heading underlines
+  grayscale: true
+  denoise: true
+  denoise_diameter: 5
+  contrast_enhance: true
+  clahe_clip_limit: 2.0
+  deskew: true
+  max_skew_angle: 15.0
+  adaptive_threshold: false # Kept false by default; will benchmark both modes in Phase 5
+  threshold_block_size: 31
+  threshold_c: 18
+  padding_px: 10 # Prevents tight-edge letter clipping observed in IAM Phase 2 inspection
+
+ocr:
+  engine: "trocr" # Planned options: "tesseract", "easyocr", "trocr"
+  model_name: "microsoft/trocr-base-handwritten"
+  device: "cpu"
+
+export:
+  default_format: "txt" # Supported in Phase 6: "txt", "docx", "pdf"

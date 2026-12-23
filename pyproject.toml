@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "handwrite-ai"
+version = "0.1.0"
+description = "Convert handwritten English note images into editable digital documents (TXT, DOCX, PDF)."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "Jayant Bhandari" }]
+dependencies = [
+    "numpy>=1.26,<3.0",
+    "opencv-python-headless>=4.10,<5.0",
+    "Pillow>=10.0,<13.0",
+    "python-docx>=1.1,<2.0",
+    "PyYAML>=6.0,<7.0",
+    "reportlab>=4.2,<5.0",
+]
+
+[project.optional-dependencies]
+data = [
+    "datasets>=3.0,<5.0",
+    "matplotlib>=3.8,<4.0",
+]
+ocr = [
+    "easyocr>=1.7,<2.0",
+    "google-genai>=3.8.0",
+    "transformers>=4.44,<6.0",
+    "sentencepiece>=0.2,<1.0",
+    "protobuf>=4.25,<8.0",
+]
+app = [
+    "pypdfium2>=4.30,<6.0",
+    "streamlit>=1.38,<2.0",
+]
+dev = [
+    "pytest>=8.0,<9.0",
+    "ruff>=0.6,<1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

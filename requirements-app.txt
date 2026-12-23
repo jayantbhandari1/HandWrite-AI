@@ -1,0 +1,6 @@
+# Optional web application dependencies (Phase 7 & 13)
+-r requirements.txt
+-r requirements-ocr.txt
+
+pypdfium2>=4.30,<6.0
+streamlit>=1.38,<2.0

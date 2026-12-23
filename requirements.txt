@@ -1,0 +1,19 @@
+# Core runtime dependencies for HandWrite AI
+# Dependencies are added phase-by-phase as modules are implemented.
+
+# Phase 1: Configuration
+PyYAML>=6.0,<7.0
+
+# Phase 2: Image loading & dataset manifest utilities
+Pillow>=10.0,<13.0
+
+# Phase 3: Image preprocessing
+numpy>=1.26,<3.0
+opencv-python-headless>=4.10,<5.0
+
+# Phase 6: Document export (TXT is built-in)
+python-docx>=1.1,<2.0
+reportlab>=4.2,<5.0
+
+# Upcoming phases (uncomment/install when that phase starts):
+# Phase 7 (Web UI): streamlit
